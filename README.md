@@ -140,6 +140,8 @@ rm -rf /Applications/AIQuotaBarHost.app      # the desktop widget, if installed
 <summary><b>It doesn't find my account</b></summary>
 
 Sign in to the service in your browser, then open **Settings → Accounts → Detect** (or click **Reconnect** on the card). For Claude you can also paste a cookie manually on the same page.
+
+Still stuck? See the [troubleshooting guide](docs/troubleshooting.md).
 </details>
 
 <details>
