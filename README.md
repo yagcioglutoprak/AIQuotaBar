@@ -101,9 +101,8 @@ Look for the icon in your menu bar. On first launch, a welcome window shows whic
 
 **Homebrew**
 ```bash
-brew tap yagcioglutoprak/aiquotabar
-brew install --HEAD aiquotabar
-aiquotabar &                      # update later with: brew upgrade --fetch-HEAD aiquotabar
+brew install yagcioglutoprak/aiquotabar/aiquotabar
+aiquotabar &                      # update later with: brew upgrade aiquotabar
 ```
 
 **From source**

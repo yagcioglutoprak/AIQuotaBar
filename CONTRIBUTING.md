@@ -35,7 +35,7 @@ The web UI tests run the real panel in headless Chromium. They're skipped unless
 | `history.py` | Burn rate, SQLite history, 24h trends. |
 | `demo.py` | Deterministic sample data for `--demo`, screenshots and tests. |
 
-More detail, and the design decisions to preserve, are in [CLAUDE.md](CLAUDE.md).
+More detail, and the design decisions to preserve, are in [docs/architecture.md](docs/architecture.md).
 
 ## Add a provider
 
