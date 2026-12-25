@@ -89,4 +89,3 @@ Response fields:
 - Do not store cookies in plaintext anywhere other than `~/.claude_bar_config.json` (which is gitignored).
 - Do not add Electron, a web server, or any always-on background process beyond the menu bar app itself.
 - Do not make the README longer than it already is: trim if anything.
-- Do not add features that don't drive stars or retention. Every line of code should serve growth.
