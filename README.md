@@ -13,6 +13,8 @@ See what's left, when it resets, and get warned *before* you're cut off.
 [![macOS 12+](https://img.shields.io/badge/macOS-12%2B-lightgrey?logo=apple)](#install)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
+English · [Español](docs/i18n/README.es.md)
+
 </div>
 
 ```bash
