@@ -524,6 +524,24 @@ def fetch_glm(api_key: str) -> ProviderData:
         return ProviderData("GLM (Zhipu)", error=str(e)[:80])
 
 
+def fetch_deepseek(api_key: str) -> ProviderData:
+    h = {"Authorization": f"Bearer {api_key}"}
+    try:
+        data = _api_get("https://api.deepseek.com/user/balance", h)
+        if not data.get("is_available", True):
+            return ProviderData("DeepSeek", error="Unavailable")
+        infos = data.get("balance_infos") or []
+        if not infos:
+            return ProviderData("DeepSeek", error="No balance info")
+        info = infos[0]
+        balance = float(info.get("total_balance") or 0)
+        currency = info.get("currency") or "USD"
+        return ProviderData("DeepSeek", balance=balance, currency=currency)
+    except Exception as e:
+        log.debug("fetch_deepseek failed: %s", e)
+        return ProviderData("DeepSeek", error=str(e)[:80])
+
+
 def _next_month_reset(now: datetime | None = None) -> tuple[float, int]:
     """(timestamp of next 1st-of-month 00:00 UTC, length of this month in secs)."""
     now = now or datetime.now(timezone.utc)
@@ -619,6 +637,7 @@ PROVIDER_REGISTRY: dict[str, tuple[str, callable]] = {
     "openai_key":      ("OpenAI",      fetch_openai),
     "minimax_key":     ("MiniMax",     fetch_minimax),
     "glm_key":         ("GLM (Zhipu)", fetch_glm),
+    "deepseek_key":    ("DeepSeek",    fetch_deepseek),
 }
 
 # Cookie-based providers (auto-detected from browser, not manually entered)
